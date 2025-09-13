@@ -1,6 +1,37 @@
 import React from "react";
 
+import { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
 const ContactPage = () => {
+  const [name,Setname]=useState("");
+   const [email,Setemail]=useState("");
+ 
+
+  const navigate=useNavigate();
+    const [description,Setdescription]=useState("");  
+
+  const SubmitEvent=async(e)=>{
+  e.preventDefault();
+
+      try{
+const data={
+  name:name,
+  email:email,
+  description:description,
+
+}
+          await axios.post("http://localhost:3000/service/add",data, { withCredentials:true });
+         
+         navigate("/feed");
+         
+        }
+         catch(err){
+          console.log(err);
+         }
+    
+  }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-base-200 to-base-300 p-6">
       <div className="card w-full max-w-lg shadow-xl bg-base-100 max-h-[80vh] overflow-y-auto">
@@ -10,7 +41,7 @@ const ContactPage = () => {
             We are here to provide solutions to your queries. Reach out to us anytime.
           </p>
 
-          <form className="space-y-4">
+          <form className="space-y-4"   onSubmit={SubmitEvent}>
             <div className="form-control">
               <label className="label mb-2">
                 <span className="label-text font-semibold">Name</span>
@@ -21,6 +52,8 @@ const ContactPage = () => {
                 placeholder="Your Name"
                 className="input input-bordered input-primary"
                 required
+                value={name}
+               onChange={(e)=>{Setname(e.target.value)}}
               />
             </div>
 
@@ -34,6 +67,8 @@ const ContactPage = () => {
                 placeholder="Your Email"
                 className="input input-bordered input-primary"
                 required
+               value={email}
+               onChange={(e)=>{Setemail(e.target.value)}}
               />
             </div>
 
@@ -47,12 +82,15 @@ const ContactPage = () => {
                 className="textarea textarea-bordered textarea-primary"
                 rows="4"
                 required
+                 value={description}
+               onChange={(e)=>{Setdescription(e.target.value)}}
               ></textarea>
             </div>
 
             <button
               type="submit"
-              className="btn btn-primary w-full text-lg tracking-wide"
+              className="btn btn-primary w-full text-lg tracking-wide" 
+            
             >
               Send Message
             </button>

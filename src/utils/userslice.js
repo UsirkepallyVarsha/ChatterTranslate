@@ -7,6 +7,8 @@ const initialState = {
   age: "",
   gender: "",
   about: "",
+  preferredLang: "en", // 👈 NE
+  // W
 };
 
 const userSlice = createSlice({

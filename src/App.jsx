@@ -12,6 +12,7 @@ import Connections from './components/Connections.jsx';
 import Requests from './components/Requests.jsx';
 import Chat from './components/chat.jsx'
 import ContactPage from './components/ContactPage.jsx';
+import Chats from './components/Chats.jsx';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
              <Route path="/connections" element={<Connections />} />
               <Route path="/requests" element={<Requests/>} />
               <Route path="/contact" element={<ContactPage/>}/>
+               <Route path="/chats" element={<Chats/>}/>
               <Route path="/chat/:targetUserid" element={<Chat/>} />
           </Route>
         </Routes>

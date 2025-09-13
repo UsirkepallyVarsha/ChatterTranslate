@@ -11,6 +11,7 @@ const EditCard = ({ user }) => {
   const [age, setage] = useState(user.age);
   const [gender, setgender] = useState(user.gender);
   const [about, setabout] = useState(user.about);
+  const [preferredLang, setPreferredLang] = useState(user.preferredLang ); // 👈 NEW
   const [error, seterror] = useState("");
   const [toast, settoast] = useState(false);
 
@@ -32,22 +33,22 @@ const EditCard = ({ user }) => {
           age: Number(age),
           gender,
           about,
+          preferredLang, // 👈 send selected language
         },
         { withCredentials: true }
       );
-console.log(res.data);
-      dispatch(adduser(res.data));
+
+      console.log(res.data);
+      dispatch(adduser(res.data.data));
       seterror(""); 
       settoast(true);
 
-      // Hide toast after 3 seconds
       setTimeout(() => settoast(false), 3000);
 
     } catch (err) {
       seterror(err.message || "An error occurred while updating profile.");
     }
   };
-  
 
   return (
     <>
@@ -62,75 +63,89 @@ console.log(res.data);
           <div className="card-body">
             <h2 className="card-title">Edit Profile</h2>
 
+            {/* First Name */}
             <div>
-              <label htmlFor="firstName" className="block font-bold mb-1">First Name:</label>
+              <label className="block font-bold mb-1">First Name:</label>
               <input
-                id="firstName"
                 type="text"
                 value={firstName}
                 onChange={(e) => setfirstName(e.target.value)}
                 className="input w-full"
-                placeholder="Type here"
               />
             </div>
 
+            {/* Last Name */}
             <div>
-              <label htmlFor="lastName" className="block font-bold mt-4 mb-1">Last Name:</label>
+              <label className="block font-bold mt-4 mb-1">Last Name:</label>
               <input
-                id="lastName"
                 type="text"
                 value={lastName}
                 onChange={(e) => setlastName(e.target.value)}
                 className="input w-full"
-                placeholder="Type here"
               />
             </div>
 
+            {/* Photo */}
             <div>
-              <label htmlFor="photo" className="block font-bold mt-4 mb-1">Photo URL:</label>
+              <label className="block font-bold mt-4 mb-1">Photo URL:</label>
               <input
-                id="photo"
                 type="text"
                 value={photo}
                 onChange={(e) => setphoto(e.target.value)}
                 className="input w-full"
-                placeholder="Type here"
               />
             </div>
 
+            {/* Age */}
             <div>
-              <label htmlFor="age" className="block font-bold mt-4 mb-1">Age:</label>
+              <label className="block font-bold mt-4 mb-1">Age:</label>
               <input
-                id="age"
                 type="number"
                 value={age}
                 onChange={(e) => setage(e.target.value)}
                 className="input w-full"
-                placeholder="Type here"
               />
             </div>
 
+            {/* Gender */}
             <div>
-              <label htmlFor="gender" className="block font-bold mt-4 mb-1">Gender:</label>
+              <label className="block font-bold mt-4 mb-1">Gender:</label>
               <input
-                id="gender"
                 type="text"
                 value={gender}
                 onChange={(e) => setgender(e.target.value)}
                 className="input w-full"
-                placeholder="Type here"
               />
             </div>
-             <div>
-              <label htmlFor="age" className="block font-bold mt-4 mb-1">About:</label>
+
+            {/* About */}
+            <div>
+              <label className="block font-bold mt-4 mb-1">About:</label>
               <input
-                id="age"
                 type="text"
                 value={about}
                 onChange={(e) => setabout(e.target.value)}
                 className="input w-full"
-                placeholder="Type here"
               />
+            </div>
+
+            {/* Preferred Language Dropdown 👇 */}
+            <div>
+              <label className="block font-bold mt-4 mb-1">Preferred Language:</label>
+              <select
+                value={preferredLang}
+                onChange={(e) => setPreferredLang(e.target.value)}
+                className="select w-full"
+              >
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="te">Telugu</option>
+                <option value="ta">Tamil</option>
+                <option value="ml">Malayalam</option>
+                <option value="bn">Bengali</option>
+                <option value="gu">Gujarati</option>
+                <option value="mr">Marathi</option>
+              </select>
             </div>
 
             {error && <p className="text-red-500 mt-2">{error}</p>}
@@ -143,14 +158,11 @@ console.log(res.data);
           </div>
         </div>
 
-        {/* UserCard Side by Side */}
+        {/* UserCard Preview */}
         <div>
-          <UserCard user={{ firstName, lastName, photo, age, gender,about }} />
+          <UserCard user={{ firstName, lastName, photo, age, gender, about, preferredLang }} />
         </div>
       </div>
-
-      {/* Success Toast Message */}
-     
     </>
   );
 };

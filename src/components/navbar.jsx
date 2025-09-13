@@ -36,6 +36,9 @@ const handleLogout=async()=>{
   <div className="flex gap-4 pr-4">
      <Link to="/feed">Home</Link>
       </div>
+        <div className="flex gap-4 pr-4">
+     <Link to="/chats">Chats</Link>
+      </div>
       
  <div className="flex gap-4 pr-4">
         <Link to="/contact">Contact Us</Link>
